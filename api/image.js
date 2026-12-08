@@ -1,8 +1,8 @@
 // Generates a scene-specific anime keyframe with NVIDIA FLUX. The API key stays server-side.
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const key = process.env.NVIDIA_API_KEY;
-  if (!key) return res.status(503).json({ error: 'NVIDIA_API_KEY is missing in Vercel Environment Variables. Add it and redeploy.' });
+  const key = process.env.NVIDIA_FLUX_KEY || process.env.NVIDIA_API_KEY;
+  if (!key) return res.status(503).json({ error: 'NVIDIA_FLUX_KEY (or NVIDIA_API_KEY fallback) is missing in Vercel Environment Variables. Add it and redeploy.' });
   const caption = typeof req.body?.caption === 'string' ? req.body.caption.trim().slice(0, 500) : '';
   const visual = typeof req.body?.visualDescription === 'string' ? req.body.visualDescription.trim().slice(0, 700) : '';
   const idea = typeof req.body?.idea === 'string' ? req.body.idea.trim().slice(0, 500) : '';
