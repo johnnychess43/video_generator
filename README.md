@@ -1,20 +1,24 @@
 # Anime Reel Studio
 
-A responsive, browser-based anime reel maker. The app is a self-contained static website: no build step, package installation, or API key is required.
+A responsive anime reel creator with AI story-to-scenes generation, animated canvas preview, scene editing and browser-based WebM export.
 
-## Run locally
-Open `index.html` in a modern browser (Chrome or Edge recommended).
+## Enable AI on Vercel
+1. Open the Vercel project connected to this repository.
+2. Go to **Settings → Environment Variables**.
+3. Add `OPENAI_API_KEY` with your OpenAI API key. Keep it server-side; never add it to the HTML or use a `NEXT_PUBLIC_` prefix.
+4. Enable it for Production and Preview, save, then redeploy.
+5. Enter a story idea on the website and choose **Create story scenes**.
+
+The browser calls `/api/generate`; the Vercel serverless function calls OpenAI using the secret environment variable. The key is never sent to the browser.
 
 ## Features
-- Social video formats: TikTok, Instagram Reels, YouTube Shorts, square feed, Facebook 4:5, and YouTube 16:9.
-- Four-scene story outline generator based on a user's prompt (local templates; not cloud AI).
-- Scene editor for captions, background, effects, expression, camera movement, and duration.
+- AI-generated five-scene anime story outlines, captions and visual direction.
+- TikTok, Reels, Shorts, square, Facebook 4:5 and YouTube 16:9 formats.
+- Scene editor for captions, backgrounds, effects, expressions, camera movement and duration.
 - Character colour customizer and animated canvas preview.
-- Timeline playback, seek, add/delete scenes, and project JSON save/load.
-- Browser-based WebM video export using MediaRecorder.
+- Timeline playback, seeking, add/delete scenes, project JSON save/load.
+- Browser-based WebM export using MediaRecorder.
+- Local template fallback if the AI endpoint is unavailable.
 
-## Important limitations
-Story outlines are generated from built-in templates. The app does not currently call an AI model or generate photorealistic anime footage. Video export depends on browser MediaRecorder support and produces WebM.
-
-## GitHub Pages
-In the repository, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. GitHub Pages will publish the site from this repository.
+## Limitations
+AI generation requires a valid OpenAI API key and a deployment supporting Vercel serverless functions. The visual preview is currently a stylized canvas animation, not generated anime footage. Export currently produces WebM; AI-generated character images/video and MP4 export are future upgrades.
