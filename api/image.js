@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
   try {
     const upstream = await fetch('https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux-3-image-klein', {
       method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ prompt, width: ratio[0], height: ratio[1], seed: 0, steps: 16 })
+      body: JSON.stringify({ prompt, width: ratio[0], height: ratio[1], steps: 16 })
     });
     const data = await upstream.json();
     if (!upstream.ok) return res.status(upstream.status === 429 ? 429 : 502).json({ error: (data?.detail?.[0]?.msg || data?.detail || data?.message || 'NVIDIA image generation failed. Check model access and API quota.').toString().slice(0, 240) });
